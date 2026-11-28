@@ -1,11 +1,11 @@
 name: Update GitHub stats
 
-# Every 6 hours, collect my recent GitHub activity (github.json) and my Spotify playlist (playlist.json)
+# Twice a day, collect my recent GitHub activity (github.json) and my Spotify playlist (playlist.json)
 # onto the `stats` branch, which the page reads from raw.githubusercontent.com. The branch is overwritten
 # each time, so it never builds up history and main stays free of bot commits.
 on:
   schedule:
-    - cron: "17 */6 * * *"
+    - cron: "17 3,15 * * *"
   workflow_dispatch:
 
 permissions:

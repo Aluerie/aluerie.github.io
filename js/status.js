@@ -140,7 +140,7 @@
         GollumEvent: "edited the wiki of",
     };
 
-    // Commit counts and lines per language, collected every few hours by the github-stats workflow.
+    // Commit counts and lines per language, collected twice a day by the github-stats workflow.
     const GITHUB_STATS = `https://raw.githubusercontent.com/${GITHUB}/aluerie.github.io/stats/github.json`;
     const PLAYLIST_STATS = `https://raw.githubusercontent.com/${GITHUB}/aluerie.github.io/stats/playlist.json`;
 
