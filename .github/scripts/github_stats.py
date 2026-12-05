@@ -7,6 +7,8 @@ Needs a GitHub token in GITHUB_TOKEN. Usage: python github_stats.py <output.json
 import json
 import os
 import sys
+import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from collections import Counter
@@ -17,6 +19,9 @@ USER = "Aluerie"
 
 # Files over this many added lines in one commit are most likely generated or vendored, so they're skipped.
 MAX_FILE_LINES = 2000
+
+# Attempts per API request; waits between them grow 5 s, 10 s, ...
+RETRIES = 4
 
 LANGUAGES = {
     ".rs": "Rust",
@@ -52,8 +57,17 @@ def request(url: str, data: dict | None = None) -> dict:
         "User-Agent": "links-page-stats",
     }
     body = json.dumps(data).encode() if data is not None else None
-    with urllib.request.urlopen(urllib.request.Request(url, body, headers), timeout=30) as response:
-        return json.load(response)
+    for attempt in range(RETRIES):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, body, headers), timeout=30) as response:
+                return json.load(response)
+        except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError) as error:
+            # GitHub answers 502/503/504 now and then; client errors like 401 or 404 won't fix themselves.
+            transient = not isinstance(error, urllib.error.HTTPError) or error.code >= 500
+            if not transient or attempt == RETRIES - 1:
+                raise
+            time.sleep(5 * 2**attempt)
+    raise AssertionError("unreachable")
 
 
 def contributions(since: datetime, until: datetime) -> dict:
