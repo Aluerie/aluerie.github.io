@@ -1,0 +1,23 @@
+{
+  "updated": "2026-12-05T11:50:56+00:00",
+  "commits_week": 25,
+  "commits_month": 376,
+  "top_repo_month": {
+    "name": "aluerie.github.io",
+    "commits": 64
+  },
+  "languages_week": [
+    {
+      "name": "Rust",
+      "lines": 4007
+    },
+    {
+      "name": "Python",
+      "lines": 649
+    },
+    {
+      "name": "JavaScript",
+      "lines": 27
+    }
+  ]
+}
