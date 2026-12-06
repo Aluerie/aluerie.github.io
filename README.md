@@ -12,9 +12,7 @@ It's a single static page (`index.html`, with styles in `css/`, scripts in `js/`
 - Floating hearts on click, hold and mouse move (off when the system asks for reduced motion).
 - Click `@Aluerie` to copy the handle.
 - "it's 1:52 AM for me 🌙" in the bottom-left corner, in UTC.
-- The Twitch button glows and gets a LIVE badge while I'm streaming.
-- Hovering a link button shows a notification with live info (`js/status.js`): Twitch stream status and my latest YouTube video via [DecAPI](https://decapi.me/), Discord server size via Discord's invite API, GitHub stats and latest activity, the song I'm playing via [Now Playing for Spotify](https://spotify.aiden.tv/) (or my playlist when I'm not), my latest Bluesky post, and Discord presence and current game via [Lanyard](https://github.com/Phineas/lanyard). Each one falls back to plain text if its service doesn't answer.
-- The song I'm listening to, above the clock.
+- The Twitch button glows and gets a LIVE badge while I'm streaming (via [DecAPI](https://decapi.me/)).
 - A custom Discord card with logo buttons when the link is posted in Discord.
 - A handful of easter eggs (in `js/eggs.js` and `js/hearts.js`): a clickable phone in the art (rest the mouse on it, too), a tab title that misses you, heart rain and more. Plus a catch-the-hearts mini-game on the 404 page (`js/catch.js`).
 
@@ -49,11 +47,11 @@ node .github/scripts/render_og_image.mjs
 
 The logos on the Discord card buttons are custom emojis uploaded to Discord from [img/emojis](img/emojis) (256×256 PNGs). The card refers to them by ID only, as `"emoji": { "id": "…" }`, so a new logo has to be uploaded to Discord first. Adding the emoji's `name` makes Discord drop the buttons altogether.
 
-## 📊 Stats
-
-The GitHub hover notification shows commits this month and lines written per language this week, and the Spotify one shows my playlist with a random song from it when I'm not listening to anything. Neither is available to the page directly, so [github-stats.yml](.github/workflows/github-stats.yml) runs [github_stats.py](.github/scripts/github_stats.py) and [spotify_playlist.py](.github/scripts/spotify_playlist.py) twice a day and force-pushes the results as `github.json` and `playlist.json` to the `stats` branch, which the page reads from raw.githubusercontent.com. The playlist comes from Spotify's public embed page, so it needs no API key, but it only lists the first 100 songs.
-
 To test the Discord card after pushing, wait about 10 minutes, then post `https://aluerie.github.io/?v=<new number>` so Discord fetches it fresh.
+
+## 💡 Ideas
+
+Features that were tried and taken out, and ones that might come later, are in [TODO.md](TODO.md).
 
 ## 📜 License
 
